@@ -8,7 +8,11 @@ on:
 
 jobs:
     platformTestsDaily:
-        uses: apify/apify-test-tools/.github/workflows/public_platform-tests.yaml@master
+        uses: apify/apify-test-tools/.github/workflows/public_platform-tests.yaml@workflows-v1
         # with:
         #     report-slack-channel: '#notif-<repo-name>'
-        secrets: inherit
+        secrets:
+            NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+            SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+            CONFIG_SECRETS: |
+                { "TESTER_APIFY_TOKEN": "${{ secrets.TESTER_APIFY_TOKEN }}" }

@@ -1,9 +1,15 @@
 {
-    "actors": [
-        {
-            "folder": "actors/example-store-actor",
-            "actorFullName": "apify/example-store-actor",
-            "tokenEnvVar": "APIFY_TOKEN_APIFY"
+    "mode": "grouped",
+    "groups": {
+        "apify": {
+            "buildTokenEnvVar": "APIFY_TOKEN_APIFY",
+            "testTokenEnvVar": "TESTER_APIFY_TOKEN",
+            "actors": [
+                {
+                    "folder": "actors/example-store-actor",
+                    "actorFullName": "apify/example-store-actor"
+                }
+            ]
         }
-    ]
+    }
 }
