@@ -1,5 +1,4 @@
-import { testActor } from 'apify-test-tools';
-import { describe } from 'vitest';
+import { describe, testActor } from '@apify/test-tools';
 
 import type { Input } from '../../src/main.js';
 
@@ -11,9 +10,9 @@ describe('Large count runs', () => {
         const input: Input = { dataCount: 1000 };
 
         // Actor
-        await run({ input });
+        const result = await run({ input });
 
         // Assert
-        await expect.toFinishWith({ datasetItemCount: input.dataCount });
+        await expect(result).toFinishWith({ datasetItemCount: input.dataCount, failedRequests: null });
     });
 });

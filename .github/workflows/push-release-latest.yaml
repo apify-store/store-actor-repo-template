@@ -6,7 +6,10 @@ on:
 
 jobs:
     buildLatest:
-        uses: apify/apify-test-tools/.github/workflows/public_push-build-latest.yaml@master
+        uses: apify/apify-test-tools/.github/workflows/public_push-build-latest.yaml@workflows-v1
         # with:
         #     report-slack-channel: '#notif-<repo-name>'
-        secrets: inherit
+        secrets:
+            SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+            CONFIG_SECRETS: |
+                { "APIFY_TOKEN_APIFY": "${{ secrets.APIFY_TOKEN_APIFY }}" }

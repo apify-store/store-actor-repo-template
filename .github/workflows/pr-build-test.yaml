@@ -4,5 +4,11 @@ on:
 
 jobs:
     buildDevelAndTest:
-        uses: apify/apify-test-tools/.github/workflows/public_pr-build-test.yaml@master
-        secrets: inherit
+        uses: apify/apify-test-tools/.github/workflows/public_pr-build-test.yaml@workflows-v1
+        secrets:
+            NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+            CONFIG_SECRETS: |
+                {
+                    "APIFY_TOKEN_APIFY": "${{ secrets.APIFY_TOKEN_APIFY }}",
+                    "TESTER_APIFY_TOKEN": "${{ secrets.TESTER_APIFY_TOKEN }}"
+                }
